@@ -62,7 +62,7 @@
       border-bottom: 1px solid #212a3f;
     }
     .suggestion:last-child { border-bottom: 0; }
-    .suggestion:hover { background: #1c2640; }
+    .suggestion:hover, .suggestion:focus { background: #1c2640; }
     .suggestion small { color: var(--muted); display: block; margin-top: 3px; }
 
     .panel {
@@ -126,7 +126,7 @@
       <p class="sub">Klicke einen Knoten oder suche nach Begriffen.</p>
 
       <div class="search-wrap">
-        <input id="search" class="search-input" type="search" placeholder="Suche (Titel/Beschreibung)" aria-label="Mindmap durchsuchen" autocomplete="off" />
+        <input id="search" class="search-input" type="search" placeholder="Suche (Titel/Beschreibung)" aria-label="Mindmap durchsuchen" autocomplete="off" aria-autocomplete="list" aria-controls="suggestions" />
         <div id="suggestions" class="suggestions" role="listbox" aria-label="Suchvorschläge"></div>
       </div>
 
@@ -233,9 +233,9 @@
     }
     indexTree(mindmapData);
 
-    // Initial: nur Root + erste Ebene sichtbar.
+    // Initial: nur Root sichtbar.
     for (const [id, n] of state.nodeMap) {
-      if (n.children?.length && n.depth >= 1) state.collapsed.add(id);
+      if (n.children?.length) state.collapsed.add(id);
     }
 
     function isVisible(id) {
@@ -500,6 +500,27 @@
     }
 
     searchEl.addEventListener('input', () => renderSuggestions(searchNodes(searchEl.value)));
+    // Preserve main's keyboard navigation in the SPA's button-based suggestions.
+    document.querySelector('.search-wrap').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        suggestionsEl.classList.remove('open');
+        searchEl.focus();
+        return;
+      }
+      if (!suggestionsEl.classList.contains('open')) return;
+      const items = [...suggestionsEl.querySelectorAll('button')];
+      if (!items.length) return;
+      const index = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const next = index < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1)
+          : (index + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[next].focus();
+      } else if (e.key === 'Enter' && e.target === searchEl) {
+        e.preventDefault();
+        items[0].click();
+      }
+    });
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.search-wrap')) suggestionsEl.classList.remove('open');
     });
