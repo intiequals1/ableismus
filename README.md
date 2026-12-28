@@ -39,8 +39,8 @@ Die Seite besteht aus einer einzigen, selbstständigen HTML-Datei (`index.html`)
 
 ## Rechtliches
 
-**Medieninhaber & Betreiber:** Claudiu Dangulea · Karl-Popper-Straße 5, 1100 Wien, Österreich  
-**Kontakt:** claudiu.dangulea@gmail.com · +43 676 30 133 07  
+**Medieninhaber & Betreiber:** Claudiu Dangulea · Karl-Popper-Straße 5/217, 1100 Wien, Österreich  
+**Kontakt:** claudiu@dangulea.at · +43 676 30 133 07  
 **Impressum & Datenschutz:** [dangulea.at/impressum](https://www.dangulea.at/impressum)  
 **Lizenz:** [MIT](LICENSE)
 
