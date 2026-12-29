@@ -41,7 +41,7 @@ Die Seite besteht aus einer einzigen, selbstständigen HTML-Datei (`index.html`)
 
 **Medieninhaber & Betreiber:** Claudiu Dangulea · Karl-Popper-Straße 5/217, 1100 Wien, Österreich  
 **Kontakt:** claudiu@dangulea.at · +43 676 30 133 07  
-**Impressum & Datenschutz:** [dangulea.at/impressum](https://www.dangulea.at/impressum)  
+**Impressum & Datenschutz:** im Fuß der Seite ([Datenschutzerklärung](https://intiequals1.github.io/ableismus/#datenschutz))  
 **Lizenz:** [MIT](LICENSE)
 
 > Die Inhalte dienen ausschließlich der allgemeinen Information und ersetzen keine medizinische, rechtliche oder therapeutische Beratung. Stand: Jänner 2025.
